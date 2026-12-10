@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   em { font-style: normal; }
@@ -636,6 +636,7 @@
   }
   /* ─── Phase 3 feature marquee ─── */
   .marquee-wrap {
+    display: none !important;
     position: relative;
     overflow: hidden;
     width: 100vw;
@@ -648,7 +649,7 @@
   }
   .marquee-card {
     flex: 0 0 auto;
-    width: 300px;
+    width: 240px;
     aspect-ratio: 2 / 3;
     margin-right: 24px;
     border-radius: 24px;
@@ -660,6 +661,119 @@
     height: 100%;
     object-fit: cover;
     display: block;
+  }
+  .immersive-deck {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #1f1f1f;
+  }
+  .immersive-deck-card {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    background: transparent;
+    box-shadow: none;
+    opacity: 0;
+    transform: translateX(110%) scale(0.92) translateY(20px);
+    will-change: transform, opacity;
+    transition: transform 760ms cubic-bezier(0.18, 0.9, 0.25, 1);
+  }
+  .immersive-deck-card img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .immersive-deck-label {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 2;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: var(--card-category-color, #315263);
+    color: #fff;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .immersive-deck-title {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    top: 50px;
+    z-index: 2;
+    color: #1a1a1a;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  #page-bondu .section-images-grid-3 > .card-r {
+    padding: 24px !important;
+  }
+  #page-bondu .section-images-grid-3 > .card-r > .immersive-deck,
+  #page-bondu .section-images-grid-3 > .card-r > .img-block {
+    width: auto;
+    margin-bottom: 28px !important;
+    border-radius: 16px;
+  }
+  #page-bondu .section-images-grid-3 > .card-r > div:not(.immersive-deck):not(.img-block),
+  #page-bondu .section-images-grid-3 > .card-r > p {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  #page-bondu .section-images-grid-3 > .card-r > .mono {
+    margin-bottom: 0;
+  }
+  .immersive-deck-card.is-active {
+    z-index: 2;
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .immersive-deck-card.is-enter {
+    z-index: 1;
+    opacity: 1;
+    transform: translateX(110%);
+  }
+  .immersive-deck-card.is-exit {
+    z-index: 3;
+    opacity: 1;
+    transform: translateX(-110%);
+  }
+  .immersive-deck-card.is-hidden {
+    z-index: 0;
+    opacity: 0;
+    transform: translateX(110%);
+  }
+  @keyframes immersive-deck-push {
+    0% { opacity: 0; transform: translateX(110%); }
+    0.2% { opacity: 1; transform: translateX(110%); }
+    2.8% { opacity: 1; transform: translateX(0); }
+    5.8% { opacity: 1; transform: translateX(0); }
+    8.4% { opacity: 1; transform: translateX(-110%); }
+    8.6% { opacity: 0; transform: translateX(-110%); }
+    100% { opacity: 0; transform: translateX(110%); }
+  }
+  @keyframes immersive-deck-cycle {
+    0%, 100% { opacity: 0; transform: translateY(24px) scale(0.9) rotate(-2deg); }
+    5%, 14% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    19% { opacity: 0; transform: translateY(-22px) scale(0.94) rotate(2deg); }
+  }
+  @keyframes immersive-deck-elastic {
+    0%, 100% { opacity: 0; transform: translateY(26px) scale(0.82) rotate(-3deg); }
+    4% { opacity: 0.65; transform: translateY(18px) scale(0.86) rotate(-2deg); }
+    8%, 20% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    25% { opacity: 0.85; transform: translateY(-10px) scale(0.94) rotate(2deg); }
+    30% { opacity: 0; transform: translateY(-26px) scale(0.88) rotate(3deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .immersive-deck-card { transition: none; }
   }
   @keyframes marquee-scroll {
     from { transform: translateX(0); }
@@ -1685,16 +1799,16 @@
       <div class="meta-row"><div class="meta-label">Year</div><div class="meta-value">2025 — 2026</div></div>
       <div class="meta-row"><div class="meta-label">Company</div><div class="meta-value">bondu · AI companion toy for kids 4–8</div></div>
       <div class="meta-row"><div class="meta-label">Role</div><div class="meta-value">Founding Designer · Design Lead</div></div>
-      <div class="meta-row"><div class="meta-label">Scope</div><div class="meta-value">Mobile App · Brand · Web · Marketing</div></div>
-      <p style="margin-top: 16px;">bondu makes an AI companion toy for kids ages 4–8, paired with a parenting app. The kid plays with the toy. The parent buys, sets up, watches, and guides. As founding designer, I led design across four phases of the business, end-to-end on every parent-facing surface: the app, the website, and beyond.</p>
+      <div class="meta-row"><div class="meta-label">Scope</div><div class="meta-value">Parent App · Brand · Web · Campaigns</div></div>
+      <p style="margin-top: 16px;">bondu makes an AI companion toy for kids ages 4–8, paired with a parent app. Kids play with the toy. Parents buy, set up, monitor, and guide. As founding designer, I led design across four phases of the business, end to end on every parent-facing surface: the app, the website, and beyond.</p>
     </div>
   </div>
 
   <div class="detail-section dark" style="padding-bottom: 20px;">
     <div class="section-text">
-      <div class="section-tag">— A new category, in four phases</div>
+      <div class="section-tag">— Building bondu, in four phases</div>
       <h2 class="section-heading"><em>Launch.</em> <em>Sustain.</em><br><em>Build.</em> <em>Grow.</em></h2>
-      <p class="section-body">From a blank canvas to a subscription that 76.93% of users chose. Four phases shaped bondu's first chapter. Each one shipped one part of what bondu is today.</p>
+      <p class="section-body">Four phases shaped bondu's first chapter. I started with the parent app, then built the subscription, deepened the product experience through research and new features, and grew the brand across web and campaigns. The work expanded from the core product into the business around it.</p>
     </div>
   </div>
 
@@ -1704,19 +1818,19 @@
       <div class="tl-track" style="grid-template-columns: repeat(4, 1fr);">
         <div class="tl-milestone">
           <div class="tl-quarter">Phase 01</div>
-          <div class="tl-label">Launch<br><span style="opacity: 0.6; font-weight: 400; font-size: 13px;">Parent app + design system, holiday shipping</span></div>
+          <div class="tl-label">Launch<br><span style="opacity: 0.6; font-weight: 400; font-size: 13px;">Parent app, design system</span></div>
         </div>
         <div class="tl-milestone">
           <div class="tl-quarter">Phase 02</div>
-          <div class="tl-label">Sustain<br><span style="opacity: 0.6; font-weight: 400; font-size: 13px;">Subscription model, Free vs Plus</span></div>
+          <div class="tl-label">Sustain<br><span style="opacity: 0.6; font-weight: 400; font-size: 13px;">Subscription model, Free and Plus</span></div>
         </div>
         <div class="tl-milestone">
           <div class="tl-quarter">Phase 03</div>
-          <div class="tl-label">Build<br><span style="opacity: 0.6; font-weight: 400; font-size: 13px;">North star research, habit-forming features</span></div>
+          <div class="tl-label">Build<br><span style="opacity: 0.6; font-weight: 400; font-size: 13px;">User research, habit-forming features</span></div>
         </div>
         <div class="tl-milestone">
           <div class="tl-quarter">Phase 04</div>
-          <div class="tl-label">Grow<br><span style="opacity: 0.6; font-weight: 400; font-size: 13px;">bondu.com redesign, marketing system</span></div>
+          <div class="tl-label">Grow<br><span style="opacity: 0.6; font-weight: 400; font-size: 13px;">bondu.com redesign, campaign system</span></div>
         </div>
       </div>
     </div>
@@ -1729,26 +1843,20 @@
     <div class="section-text">
       <div class="section-tag">— Phase 1: Launch</div>
       <h2 class="section-heading">Building the <em>bridge.</em></h2>
-      <p class="section-body">As the team's first designer, my main focus for the holiday launch was the parent app, end-to-end in four months. Onboarding, setup, dashboard, chat monitoring, settings, family sharing. The design foundation grew alongside — a system to tie every future feature together, so as bondu grew, it would still feel like one product.</p>
-      <p class="section-body" style="margin-top: 24px;">The entire bondu experience is COPPA-compliant, the US child-safety standard. Every play conversation runs through safety filters. And through the app, parents can monitor chat, get summaries and alerts, set guardrails, and delete anything anytime. <span style="color: #000000;">Safety, accessibility, and usability</span> — the three principles behind every design decision.</p>
+      <p class="section-body">As the team’s first designer, I led the parent app from concept through its Christmas 2025 launch. The goal was to encourage parents to become active participants in their child’s play. I built the parent experience from the ground up, establishing the design system and shaping the key touchpoints that kept parents connected before, during, and after play. Parents can set up bondu, add context, discover ways to play, understand what happened after play, and guide what comes next. The app was designed around COPPA requirements, with parent visibility, alerts, controls, and conversation safety built into the experience.</p>
     </div>
-    <div class="img-block" style="aspect-ratio: 21/9; margin-top: 60px;">
-      <img src="images/bondu/03.png" alt="Parent app — onboarding flow" onerror="this.style.display='none'"><span class="img-fallback">bondu/03.png · 21:9</span>
-    </div>
-    <div class="img-block" style="aspect-ratio: 21/9; margin-top: 24px;">
-      <img src="images/bondu/04.png" alt="Parent app — chat monitoring + guidance UI" onerror="this.style.display='none'"><span class="img-fallback">bondu/04.png · 21:9</span>
-    </div>
-    <div class="img-block" style="aspect-ratio: 21/9; margin-top: 24px;">
-      <img src="images/bondu/05.png" alt="Family dashboard" onerror="this.style.display='none'"><span class="img-fallback">bondu/05.png · 21:9</span>
+    <div style="margin-top: 60px; display: grid; gap: 24px;">
+      <div class="img-block" style="aspect-ratio: 21/9;"><img src="images/bondu/03.png" alt="bondu parent app design system and visual identity" onerror="this.style.display='none'"><span class="img-fallback">bondu/03.png · 21:9</span></div>
+      <div class="img-block" style="aspect-ratio: 21/9;"><img src="images/bondu/04.png" alt="bondu parent app onboarding experience" onerror="this.style.display='none'"><span class="img-fallback">bondu/04.png · 21:9</span></div>
+      <div class="img-block" style="aspect-ratio: 21/9;"><img src="images/bondu/05.png" alt="bondu parent app after-login experience" onerror="this.style.display='none'"><span class="img-fallback">bondu/05.png · 21:9</span></div>
     </div>
   </div>
 
   <div class="detail-section">
     <div class="section-text">
       <div class="section-tag">— Phase 2: Sustain</div>
-      <h2 class="section-heading">A business that can<br><em>carry</em> the cost of AI.</h2>
-      <p class="section-body">AI doesn't run for free. LLM costs are real, and runway is tight. Just weeks after launch, we shipped a subscription model: Free vs Plus, at $19.99 a month. Plus opened up more talk time, in 27 languages, and the full library of play features — Personas, Bedtime Mode, Immersive Stories, Motion-responsive play, and more.</p>
-      <p class="section-body" style="margin-top: 24px;">&#8220;Scale&#8221; would imply natural growth. This was a deliberate bet to turn a one-time toy purchase into a recurring product, while keeping the toy itself accessible.</p>
+      <h2 class="section-heading">Turning usage into a<br><em>sustainable model.</em></h2>
+      <p class="section-body">Every bondu conversation uses an LLM, so we needed a model that could support its ongoing cost. Just weeks after launch, we introduced bondu Plus, a paid tier that gave families more talk time, 27 languages, family sharing, and full access to the play library while keeping Free available. I designed the Free-to-Plus experience, from the paywall to the upgrade flow and subscription management, so families could choose the plan that worked for them.</p>
     </div>
     <div class="section-images-grid" style="margin-top: 60px;">
       <div class="img-block" style="aspect-ratio: 1/1;">
@@ -1763,73 +1871,86 @@
   <div class="detail-section dark">
     <div class="section-text">
       <div class="section-tag">— Phase 3: Build</div>
-      <h2 class="section-heading">Built on <em>why</em><br>kids stayed.</h2>
-      <p class="section-body">Kids that age churn for endless scattered reasons. They get bored, move on, get distracted. The default product question is to ask <em>why they leave</em> and try to fix it. We asked the opposite. <em>Why do power users stay?</em> We studied the kids who kept coming back — power users across different ages, energies, and usage shapes. Three patterns held across all of them. Each one shaped a feature to build.</p>
+      <h2 class="section-heading">Building <em>reasons</em><br>to return.</h2>
+      <p class="section-body">After launch, we learned that keeping kids engaged was the harder problem. Kids that age can easily get bored, move on, or get distracted. I looked closely at the kids who kept coming back, analyzed their usage patterns, and spoke with parents to understand both what children needed from play and what parents needed from the experience. Those insights shaped what we built next: more immersive play for kids, a calmer bedtime routine for families, and a conversational assistant that gave parents a direct way to stay involved. Together, these experiences gave families more reasons to keep using bondu as we continued shipping features that added value over time.</p>
     </div>
     <div class="section-images-grid-3" style="margin-top: 60px; margin-bottom: 0;">
-      <div class="card-r" style="background: #2a2a2a; padding: 32px; border-radius: 24px; display: flex; flex-direction: column;">
-        <div style="font-size: 24px; font-weight: 400; line-height: 1.25; letter-spacing: -0.01em; color: var(--link);">Personalization</div>
-        <div style="font-family: 'Space Grotesk', Georgia, serif; font-size: 64px; font-weight: 300; line-height: 1; color: var(--bg); font-style: normal; letter-spacing: -0.03em; margin-top: 24px;">266</div>
-        <div class="mono" style="color: #8a8884; margin-top: 10px; font-size: 11px;">emotional moments shared</div>
-        <p style="color: #a0a0a0; font-size: 14px; line-height: 1.55; margin-top: 20px; flex-grow: 1;">One power user shared 266 emotional moments across 463 sessions — feelings, family stories, what happened that day. Parents asked for the same on their end: <em style="color: var(--bg); font-style: normal;">a place to feed bondu their kid's news</em>, like &#8220;she was sick today&#8221; or &#8220;he scored his first goal&#8221;, so bondu carried that context into every chat.</p>
-        <div class="mono" style="color: var(--bg); font-size: 11px; margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.1);">→ Talk to bondu</div>
+      <div class="card-r" style="background: #2a2a2a; padding: 24px; border-radius: 24px; display: flex; flex-direction: column;">
+        <div class="immersive-deck" style="margin-bottom: 28px;">
+          <div class="immersive-deck-card"><img src="images/bondu/features/Pretend Play.png" alt="bondu Pretend Play"><span class="immersive-deck-label">Personalized Play</span></div>
+          <div class="immersive-deck-card"><img src="images/bondu/features/The Tale of Peter Rabbit.png" alt="bondu The Tale of Peter Rabbit"><span class="immersive-deck-label">Stories</span></div>
+          <div class="immersive-deck-card"><img src="images/bondu/features/Treasure Hunt.png" alt="bondu Treasure Hunt"><span class="immersive-deck-label">Games &amp; Activities</span></div>
+          <div class="immersive-deck-card"><img src="images/bondu/features/20 Questions.png" alt="bondu 20 Questions"><span class="immersive-deck-label">Games &amp; Activities</span></div>
+          <div class="immersive-deck-card"><img src="images/bondu/features/Letter Quest.png" alt="bondu Letter Quest"><span class="immersive-deck-label">Learning</span></div>
+          <div class="immersive-deck-card"><img src="images/bondu/features/Family Invite.png" alt="bondu Family Invite"><span class="immersive-deck-label">Settings</span></div>
+          <div class="immersive-deck-card"><img src="images/bondu/features/Personas.png" alt="bondu Personas"><span class="immersive-deck-label">Personalized Play</span></div>
+          <div class="immersive-deck-card"><img src="images/bondu/features/Appreciation.png" alt="bondu Appreciation"><span class="immersive-deck-label">Learning</span></div>
+          <div class="immersive-deck-card"><img src="images/bondu/features/Little Red Riding Hood.png" alt="bondu Little Red Riding Hood"><span class="immersive-deck-label">Stories</span></div>
+          <div class="immersive-deck-card"><img src="images/bondu/features/Word of the Day.png" alt="bondu Word of the Day"><span class="immersive-deck-label">Learning</span></div>
+          <div class="immersive-deck-card"><img src="images/bondu/features/Languages.png" alt="bondu Languages"><span class="immersive-deck-label">Settings</span></div>
+          <div class="immersive-deck-card"><img src="images/bondu/features/Pass the Gas.png" alt="bondu Pass the Gas"><span class="immersive-deck-label">Games &amp; Activities</span></div>
+          <div class="immersive-deck-card"><img src="images/bondu/features/Smart Voice Detection.png" alt="bondu Smart Voice Detection"><span class="immersive-deck-label">Settings</span></div>
+          <div class="immersive-deck-card"><img src="images/bondu/features/Bunny Hop.png" alt="bondu Bunny Hop"><span class="immersive-deck-label">Games &amp; Activities</span></div>
+          <div class="immersive-deck-card"><img src="images/bondu/features/Celebration.png" alt="bondu Celebration"><span class="immersive-deck-label">Learning</span></div>
+          <div class="immersive-deck-card"><img src="images/bondu/features/Meditation.png" alt="bondu Meditation"><span class="immersive-deck-label">Learning</span></div>
+          <div class="immersive-deck-card"><img src="images/bondu/features/Summer Splash.png" alt="bondu Summer Splash"><span class="immersive-deck-label">Games &amp; Activities</span></div>
+          <div class="immersive-deck-card"><img src="images/bondu/features/Tae Kown Do.png" alt="bondu Tae Kwon Do"><span class="immersive-deck-label">Games &amp; Activities</span></div>
+        </div>
+        <div style="font-size: 24px; font-weight: 400; line-height: 1.25; letter-spacing: -0.01em; color: var(--link);">Immersive Play</div>
+        <p style="color: #a0a0a0; font-size: 14px; line-height: 1.55; margin-top: 16px; flex-grow: 1;">Pretend play was the most common way kids played with bondu. We expanded that pattern into a range of play experiences, from personas and stories to games and sensory play, designed to match each child’s energy and mood.</p>
+        <div class="mono" style="color: var(--bg); font-size: 11px; margin-top: 16px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.1);">Weekly releases</div>
       </div>
-      <div class="card-r" style="background: #2a2a2a; padding: 32px; border-radius: 24px; display: flex; flex-direction: column;">
-        <div style="font-size: 24px; font-weight: 400; line-height: 1.25; letter-spacing: -0.01em; color: var(--link);">Routine</div>
-        <div style="font-family: 'Space Grotesk', Georgia, serif; font-size: 64px; font-weight: 300; line-height: 1; color: var(--bg); font-style: normal; letter-spacing: -0.03em; margin-top: 24px;">69 <span style="font-size: 0.6em;">days</span></div>
-        <div class="mono" style="color: #8a8884; margin-top: 10px; font-size: 11px;">of consistent return</div>
-        <p style="color: #a0a0a0; font-size: 14px; line-height: 1.55; margin-top: 20px; flex-grow: 1;">Kids who stayed didn't binge — they showed up. One power user came back across 69 active days. Another held a steady rhythm for 37. Parents kept asking for the same thing: <em style="color: var(--bg); font-style: normal;">a healthy daily rhythm where bondu plays alongside</em>.</p>
-        <div class="mono" style="color: var(--bg); font-size: 11px; margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.1);">→ Bedtime Mode</div>
+      <div class="card-r" style="background: #2a2a2a; padding: 24px; border-radius: 24px; display: flex; flex-direction: column;">
+        <div class="img-block" style="aspect-ratio: 3/4; margin-bottom: 28px;"><img src="images/bondu/features/bedtime-mode.png" alt="Bedtime Mode experience in the bondu parent app" onerror="this.style.display='none'"><span class="img-fallback">Bedtime Mode · 3:4</span></div>
+        <div style="font-size: 24px; font-weight: 400; line-height: 1.25; letter-spacing: -0.01em; color: var(--link);">Bedtime Mode</div>
+        <p style="color: #a0a0a0; font-size: 14px; line-height: 1.55; margin-top: 16px; flex-grow: 1;">Parents wanted bondu to help them wind down. Bedtime Mode turned it into a calmer end-of-day routine with reflection, soothing sounds, and bedtime stories.</p>
+        <div class="mono" style="color: var(--bg); font-size: 11px; margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.1);">1.7× higher retention</div>
       </div>
-      <div class="card-r" style="background: #2a2a2a; padding: 32px; border-radius: 24px; display: flex; flex-direction: column;">
-        <div style="font-size: 24px; font-weight: 400; line-height: 1.25; letter-spacing: -0.01em; color: var(--link);">Pretend play</div>
-        <div style="font-family: 'Space Grotesk', Georgia, serif; font-size: 64px; font-weight: 300; line-height: 1; color: var(--bg); font-style: normal; letter-spacing: -0.03em; margin-top: 24px;">129</div>
-        <div class="mono" style="color: #8a8884; margin-top: 10px; font-size: 11px;">pretend play sessions</div>
-        <p style="color: #a0a0a0; font-size: 14px; line-height: 1.55; margin-top: 20px; flex-grow: 1;"><em style="color: var(--bg); font-style: normal;">Pretend play was the most common pattern across the power users.</em> 129 sessions for one kid alone. Kids treated bondu as a roleplay partner with a backstory: a pirate, a chef, a friend. Not a question-answering machine.</p>
-        <div class="mono" style="color: var(--bg); font-size: 11px; margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.1);">→ Personas + Immersive Stories</div>
+      <div class="card-r" style="background: #2a2a2a; padding: 24px; border-radius: 24px; display: flex; flex-direction: column;">
+        <div class="img-block" style="aspect-ratio: 3/4; margin-bottom: 28px;"><video autoplay muted loop playsinline preload="metadata" aria-label="Talk to bondu screen recording" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;"><source src="images/bondu/features/talk-to-bondu.mp4" type="video/mp4"></video></div>
+        <div style="font-size: 24px; font-weight: 400; line-height: 1.25; letter-spacing: -0.01em; color: var(--link);">Talk to bondu</div>
+        <p style="color: #a0a0a0; font-size: 14px; line-height: 1.55; margin-top: 16px; flex-grow: 1;">Talk to bondu gives parents a simple way to stay connected to their child’s play. It lets them share what’s happening with their child, ask follow-up questions, and guide what comes next.</p>
+        <div class="mono" style="color: var(--bg); font-size: 11px; margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.1);">61% shared context weekly</div>
       </div>
-    </div>
-    <div class="section-text" style="margin-top: 60px;">
-      <p class="section-body">Around those three, supporting features shipped alongside: Languages, Brain Boost, Motion-responsive play, and games like treasure hunt and red light, green light.</p>
     </div>
     <div class="marquee-wrap" style="margin-top: 60px;">
       <div class="marquee-track">
-        <div class="marquee-card"><img src="images/bondu/feature-1.png" alt="bondu feature 1" onerror="this.style.display='none'"></div>
-        <div class="marquee-card"><img src="images/bondu/feature-2.png" alt="bondu feature 2" onerror="this.style.display='none'"></div>
-        <div class="marquee-card"><img src="images/bondu/feature-3.png" alt="bondu feature 3" onerror="this.style.display='none'"></div>
-        <div class="marquee-card"><img src="images/bondu/feature-4.png" alt="bondu feature 4" onerror="this.style.display='none'"></div>
-        <div class="marquee-card"><img src="images/bondu/feature-5.png" alt="bondu feature 5" onerror="this.style.display='none'"></div>
-        <div class="marquee-card"><img src="images/bondu/feature-6.png" alt="bondu feature 6" onerror="this.style.display='none'"></div>
-        <div class="marquee-card"><img src="images/bondu/feature-7.png" alt="bondu feature 7" onerror="this.style.display='none'"></div>
-        <div class="marquee-card"><img src="images/bondu/feature-8.png" alt="bondu feature 8" onerror="this.style.display='none'"></div>
-        <div class="marquee-card"><img src="images/bondu/feature-9.png" alt="bondu feature 9" onerror="this.style.display='none'"></div>
-        <div class="marquee-card"><img src="images/bondu/feature-10.png" alt="bondu feature 10" onerror="this.style.display='none'"></div>
-        <div class="marquee-card"><img src="images/bondu/feature-11.png" alt="bondu feature 11" onerror="this.style.display='none'"></div>
-        <div class="marquee-card"><img src="images/bondu/feature-12.png" alt="bondu feature 12" onerror="this.style.display='none'"></div>
-        <div class="marquee-card"><img src="images/bondu/feature-13.png" alt="bondu feature 13" onerror="this.style.display='none'"></div>
-        <div class="marquee-card"><img src="images/bondu/feature-14.png" alt="bondu feature 14" onerror="this.style.display='none'"></div>
-        <div class="marquee-card"><img src="images/bondu/feature-15.png" alt="bondu feature 15" onerror="this.style.display='none'"></div>
-        <div class="marquee-card"><img src="images/bondu/feature-16.png" alt="bondu feature 16" onerror="this.style.display='none'"></div>
-        <div class="marquee-card"><img src="images/bondu/feature-17.png" alt="bondu feature 17" onerror="this.style.display='none'"></div>
-        <div class="marquee-card"><img src="images/bondu/feature-18.png" alt="bondu feature 18" onerror="this.style.display='none'"></div>
-        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/feature-1.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/feature-2.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/feature-3.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/feature-4.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/feature-5.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/feature-6.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/feature-7.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/feature-8.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/feature-9.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/feature-10.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/feature-11.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/feature-12.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/feature-13.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/feature-14.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/feature-15.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/feature-16.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/feature-17.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/feature-18.png" alt="" onerror="this.style.display='none'"></div>
+        <div class="marquee-card"><img src="images/bondu/features/20 Questions.png" alt="bondu feature 1" onerror="this.style.display='none'"></div>
+        <div class="marquee-card"><img src="images/bondu/features/Appreciation.png" alt="bondu feature 2" onerror="this.style.display='none'"></div>
+        <div class="marquee-card"><img src="images/bondu/features/Bunny Hop.png" alt="bondu feature 3" onerror="this.style.display='none'"></div>
+        <div class="marquee-card"><img src="images/bondu/features/Celebration.png" alt="bondu feature 4" onerror="this.style.display='none'"></div>
+        <div class="marquee-card"><img src="images/bondu/features/Family Invite.png" alt="bondu feature 5" onerror="this.style.display='none'"></div>
+        <div class="marquee-card"><img src="images/bondu/features/Languages.png" alt="bondu feature 6" onerror="this.style.display='none'"></div>
+        <div class="marquee-card"><img src="images/bondu/features/Letter Quest.png" alt="bondu feature 7" onerror="this.style.display='none'"></div>
+        <div class="marquee-card"><img src="images/bondu/features/Little Red Riding Hood.png" alt="bondu feature 8" onerror="this.style.display='none'"></div>
+        <div class="marquee-card"><img src="images/bondu/features/Meditation.png" alt="bondu feature 9" onerror="this.style.display='none'"></div>
+        <div class="marquee-card"><img src="images/bondu/features/Pass the Gas.png" alt="bondu feature 10" onerror="this.style.display='none'"></div>
+        <div class="marquee-card"><img src="images/bondu/features/Personas.png" alt="bondu feature 11" onerror="this.style.display='none'"></div>
+        <div class="marquee-card"><img src="images/bondu/features/Pretend Play.png" alt="bondu feature 12" onerror="this.style.display='none'"></div>
+        <div class="marquee-card"><img src="images/bondu/features/Smart Voice Detection.png" alt="bondu feature 13" onerror="this.style.display='none'"></div>
+        <div class="marquee-card"><img src="images/bondu/features/Summer Splash.png" alt="bondu feature 14" onerror="this.style.display='none'"></div>
+        <div class="marquee-card"><img src="images/bondu/features/Tae Kown Do.png" alt="bondu feature 15" onerror="this.style.display='none'"></div>
+        <div class="marquee-card"><img src="images/bondu/features/The Tale of Peter Rabbit.png" alt="bondu feature 16" onerror="this.style.display='none'"></div>
+        <div class="marquee-card"><img src="images/bondu/features/Treasure Hunt.png" alt="bondu feature 17" onerror="this.style.display='none'"></div>
+        <div class="marquee-card"><img src="images/bondu/features/Word of the Day.png" alt="bondu feature 18" onerror="this.style.display='none'"></div>
+        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/features/feature-1.png" alt="" onerror="this.style.display='none'"></div>
+        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/features/feature-2.png" alt="" onerror="this.style.display='none'"></div>
+        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/features/feature-3.png" alt="" onerror="this.style.display='none'"></div>
+        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/features/feature-4.png" alt="" onerror="this.style.display='none'"></div>
+        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/features/feature-5.png" alt="" onerror="this.style.display='none'"></div>
+        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/features/feature-6.png" alt="" onerror="this.style.display='none'"></div>
+        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/features/feature-7.png" alt="" onerror="this.style.display='none'"></div>
+        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/features/feature-8.png" alt="" onerror="this.style.display='none'"></div>
+        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/features/feature-9.png" alt="" onerror="this.style.display='none'"></div>
+        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/features/feature-10.png" alt="" onerror="this.style.display='none'"></div>
+        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/features/feature-11.png" alt="" onerror="this.style.display='none'"></div>
+        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/features/feature-12.png" alt="" onerror="this.style.display='none'"></div>
+        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/features/feature-13.png" alt="" onerror="this.style.display='none'"></div>
+        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/features/feature-14.png" alt="" onerror="this.style.display='none'"></div>
+        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/features/feature-15.png" alt="" onerror="this.style.display='none'"></div>
+        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/features/feature-16.png" alt="" onerror="this.style.display='none'"></div>
+        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/features/feature-17.png" alt="" onerror="this.style.display='none'"></div>
+        <div class="marquee-card" aria-hidden="true"><img src="images/bondu/features/feature-18.png" alt="" onerror="this.style.display='none'"></div>
       </div>
     </div>
   </div>
@@ -1876,8 +1997,8 @@
   <div class="detail-section">
     <div class="section-text">
       <div class="section-tag">— Phase 4: Grow</div>
-      <h2 class="section-heading">From product to <em>brand</em><br>to <em>funnel.</em></h2>
-      <p class="section-body">As the product matured, the design work moved outward. I led the redesign of bondu.com, the parent-facing site that doubled web conversion. Social posts, ad creative, brand voice for the parent audience. Same brand, new surfaces.</p>
+      <h2 class="section-heading">From product value<br><em>to growth.</em></h2>
+      <p class="section-body">I extended the product experience into the moments before purchase. Through the bondu.com redesign, campaign assets, and parent-facing content, I made it easier for new families to understand how bondu works and why it matters. The goal was to keep the top of the funnel moving from curiosity to consideration to conversion.</p>
     </div>
     <div class="img-block full" style="margin-top: 60px; aspect-ratio: 3/2;">
       <img src="images/bondu/13.png" alt="bondu.com homepage redesign" onerror="this.style.display='none'"><span class="img-fallback">bondu/13.png · 3:2</span>
@@ -1890,9 +2011,9 @@
       <h2 class="section-heading">Four phases,<br><em>four</em> numbers.</h2>
     </div>
     <div class="impact-stats" style="grid-template-columns: repeat(2, 1fr);">
-      <div class="stat-cell"><div class="stat-number">4,000+</div><div class="stat-label">Phase 1 · Units sold at holiday launch</div></div>
+      <div class="stat-cell"><div class="stat-number">4,000+</div><div class="stat-label">Phase 1 · Units sold at Christmas launch</div></div>
       <div class="stat-cell"><div class="stat-number" style="color: var(--link);">76.93%</div><div class="stat-label">Phase 2 · Subscription rate</div></div>
-      <div class="stat-cell"><div class="stat-number">4.4×</div><div class="stat-label">Phase 3 · session growth · 8 min → 35 min</div></div>
+      <div class="stat-cell"><div class="stat-number">4.4×</div><div class="stat-label">Phase 3 · Session growth · 8 → 35 min</div></div>
       <div class="stat-cell"><div class="stat-number">2×</div><div class="stat-label">Phase 4 · bondu.com conversion lift</div></div>
     </div>
     <div class="img-block full" style="margin-top: 80px; aspect-ratio: 21/9;">
@@ -2141,11 +2262,61 @@
   window.addEventListener('scroll', () => {
     document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 10);
   });
+  const immersiveDeck = document.querySelector('.immersive-deck');
+  if (immersiveDeck) {
+    const deckCards = Array.from(immersiveDeck.querySelectorAll('.immersive-deck-card'));
+    const deckCategories = [
+      ['Personalized Play', '#A18BD5'], ['Stories', '#F58DBA'],
+      ['Games & Activities', '#55AFE8'], ['Games & Activities', '#55AFE8'],
+      ['Learning', '#59C9B5'], ['Settings', '#315263'],
+      ['Personalized Play', '#A18BD5'], ['Learning', '#59C9B5'],
+      ['Stories', '#F58DBA'], ['Learning', '#59C9B5'],
+      ['Settings', '#315263'], ['Games & Activities', '#55AFE8'],
+      ['Settings', '#315263'], ['Games & Activities', '#55AFE8'],
+      ['Learning', '#59C9B5'], ['Learning', '#59C9B5'],
+      ['Games & Activities', '#55AFE8'], ['Games & Activities', '#55AFE8']
+    ];
+    deckCards.forEach((card, index) => {
+      const title = card.querySelector('.immersive-deck-label');
+      const [category, color] = deckCategories[index];
+      if (!title || !category) return;
+      const playName = decodeURIComponent(card.querySelector('img')?.src.split('/').pop() || '').replace(/\.png$/i, '');
+      title.textContent = category;
+      card.style.setProperty('--card-category-color', color);
+      const name = document.createElement('div');
+      name.className = 'immersive-deck-title';
+      name.textContent = playName;
+      card.appendChild(name);
+    });
+    // Mix the feature categories before the carousel begins so the deck feels varied.
+    for (let i = deckCards.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deckCards[i], deckCards[j]] = [deckCards[j], deckCards[i]];
+    }
+    deckCards.forEach((card) => immersiveDeck.appendChild(card));
+    let deckIndex = 0;
+    const renderDeck = () => {
+      deckCards.forEach((card, index) => {
+        card.className = 'immersive-deck-card ' + (index === deckIndex ? 'is-active' : 'is-hidden');
+      });
+    };
+    renderDeck();
+    window.setInterval(() => {
+      const currentCard = deckCards[deckIndex];
+      const nextIndex = (deckIndex + 1) % deckCards.length;
+      const nextCard = deckCards[nextIndex];
+      nextCard.className = 'immersive-deck-card is-enter';
+      currentCard.className = 'immersive-deck-card is-exit';
+      window.requestAnimationFrame(() => {
+        nextCard.className = 'immersive-deck-card is-active';
+      });
+      window.setTimeout(() => {
+        currentCard.className = 'immersive-deck-card is-hidden';
+        deckIndex = nextIndex;
+      }, 780);
+    }, 3500);
+  }
 </script>
-
-<!-- Cloudflare Web Analytics -->
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0967e04f191a4d8ea1b84fe57eecc489"}'></script>
-<!-- End Cloudflare Web Analytics -->
 
 </body>
 </html>
