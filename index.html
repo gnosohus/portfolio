@@ -772,9 +772,6 @@
     25% { opacity: 0.85; transform: translateY(-10px) scale(0.94) rotate(2deg); }
     30% { opacity: 0; transform: translateY(-26px) scale(0.88) rotate(3deg); }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .immersive-deck-card { transition: none; }
-  }
   @keyframes marquee-scroll {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
@@ -2283,7 +2280,7 @@
       });
     };
     renderDeck();
-    window.setInterval(() => {
+    const advanceDeck = () => {
       const currentCard = deckCards[deckIndex];
       const nextIndex = (deckIndex + 1) % deckCards.length;
       const nextCard = deckCards[nextIndex];
@@ -2295,8 +2292,10 @@
       window.setTimeout(() => {
         currentCard.className = 'immersive-deck-card is-hidden';
         deckIndex = nextIndex;
-      }, 780);
-    }, 3500);
+        window.setTimeout(advanceDeck, 3500);
+      }, 800);
+    };
+    window.setTimeout(advanceDeck, 3500);
   }
 </script>
 
